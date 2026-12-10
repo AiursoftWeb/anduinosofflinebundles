@@ -11,6 +11,6 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Aiursoft.EsrpSign.SDK" Version="10.0.4" />
-    <PackageReference Include="AWSSDK.S3" Version="4.1.4.1" />
+    <PackageReference Include="AWSSDK.S3" Version="4.1.4.2" />
   </ItemGroup>
 </Project>

@@ -29,6 +29,7 @@ JSON fields use `snake_case`. `format_version` is `1`, `product` is `AnduinOS`. 
 | `required_installed_targets` | Minimum versions for applicable installed packages, preventing silent kept-back success |
 | `source_indexes` | Hashes and sizes of authenticated source-index inputs |
 | `files` | Complete relative payload inventory with sizes and SHA-256 hashes |
+| `open_source_notice` | Optional signed open-source license and corresponding source-code offer notice (ignored by older v1 readers; omitted if absent) |
 
 Batch identity hashes the release boundaries, target version, version-package rule, ordered migration stages, sorted removal list, package inventory and baseline plans. Repository timestamps and signature bytes are excluded. Same OS version plus changed package targets is a different batch. Readers must not use the OS version alone for repeat detection.
 

@@ -465,6 +465,27 @@ public class BundleWorkflowTests
             new BundleBuilder(_fixture.Signer).BuildAsync(profile, _fixture.Output, _fixture.Signing));
     }
 
+    [TestMethod]
+    public async Task BundleIncludesSignedOpenSourceNoticeAndRemainsCompatibleWithLegacyManifests()
+    {
+        var result = await BuildAsync();
+        var extracted = Path.Combine(_fixture.Root, "oss-notice-extracted");
+        var verified = await BundleArchive.VerifyAsync(result.File, _fixture.Keyring, extracted);
+        Assert.AreEqual(BundleBuilder.DefaultOpenSourceNotice, verified.Manifest.OpenSourceNotice);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-2/blob/master/OSS.md", verified.Manifest.OpenSourceNotice!, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages", verified.Manifest.OpenSourceNotice!, StringComparison.Ordinal);
+        Assert.Contains("leadership@aiursoft.com", verified.Manifest.OpenSourceNotice!, StringComparison.Ordinal);
+        var releaseText = await File.ReadAllTextAsync(Path.Combine(extracted, "repository/Release"));
+        var inReleaseText = await File.ReadAllTextAsync(Path.Combine(extracted, "repository/InRelease"));
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-2/blob/master/OSS.md", releaseText, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-2/blob/master/OSS.md", inReleaseText, StringComparison.Ordinal);
+
+        // Legacy manifests omitting the optional open_source_notice field remain valid.
+        var legacyFile = await ResignAsync(extracted, verified.Manifest with { OpenSourceNotice = null }, "legacy-no-oss-notice.atgz");
+        var legacyVerified = await BundleArchive.VerifyAsync(legacyFile, _fixture.Keyring);
+        Assert.IsNull(legacyVerified.Manifest.OpenSourceNotice);
+    }
+
     private async Task<string> ResignAsync(string directory, BundleManifest manifest, string name)
     {
         var path = Path.Combine(directory, "manifest.json");

@@ -8,6 +8,12 @@ namespace Aiursoft.AnduinOS.OfflineBundles.Core.Services;
 
 public sealed class BundleBuilder(IBundleSigner signer, Action<string>? progress = null)
 {
+    public const string DefaultOpenSourceNotice =
+        "This offline update bundle contains free and open-source software packages governed by their respective licenses (including GPL and LGPL). " +
+        "Corresponding source code and license notices for the exact package versions listed in this manifest and repository/Packages are available at " +
+        "https://github.com/AiursoftWeb/AnduinOS-2/blob/master/OSS.md, https://github.com/AiursoftWeb/AnduinOS-Packages, and Ubuntu Launchpad source archives, " +
+        "or upon written request to leadership@aiursoft.com for at least three years from distribution.";
+
     public async Task<BuildResult> BuildAsync(BuildProfile profile, string outputDirectory, SigningOptions signing,
         CancellationToken token = default)
     {
@@ -181,7 +187,7 @@ public sealed class BundleBuilder(IBundleSigner signer, Action<string>? progress
                     ? ["apt-repository-v1", "sequential-apt-plans-v1"]
                     : ["apt-repository-v1", "sequential-apt-plans-v1", "updater-bootstrap-v1"],
                 Baselines = baselinePlans, Packages = packages, RequiredInstalledTargets = targets,
-                SourceIndexes = sourceIndexes, Files = files
+                SourceIndexes = sourceIndexes, Files = files, OpenSourceNotice = DefaultOpenSourceNotice
             };
             BundleArchive.ValidateManifest(manifest);
             await File.WriteAllTextAsync(Path.Combine(root, "manifest.json"), BundleJson.Write(manifest), token);
@@ -333,7 +339,7 @@ public sealed class BundleBuilder(IBundleSigner signer, Action<string>? progress
         var packages = Path.Combine(repository, "Packages");
         var release = $"Origin: AnduinOS Offline\nLabel: AnduinOS Offline\nSuite: {suite}\nCodename: {suite}\n" +
             $"Architectures: {architecture} all\nDate: {created.ToString("ddd, dd MMM yyyy HH:mm:ss +0000", CultureInfo.InvariantCulture)}\n" +
-            "Description: Immutable cumulative offline update repository\nSHA256:\n" +
+            "Description: Immutable cumulative offline update repository (Open-source licenses and corresponding source code: https://github.com/AiursoftWeb/AnduinOS-2/blob/master/OSS.md)\nSHA256:\n" +
             $" {await BundleJson.HashAsync(packages, token)} {new FileInfo(packages).Length} Packages\n";
         var releasePath = Path.Combine(repository, "Release");
         await File.WriteAllTextAsync(releasePath, release, token);

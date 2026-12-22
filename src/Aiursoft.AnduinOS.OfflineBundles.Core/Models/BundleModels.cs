@@ -89,6 +89,7 @@ public sealed record BundleManifest
     public required List<PackageIdentity> RequiredInstalledTargets { get; init; }
     public required SortedDictionary<string, FileDigest> SourceIndexes { get; init; }
     public required SortedDictionary<string, FileDigest> Files { get; init; }
+    public string? OpenSourceNotice { get; init; }
 }
 
 public sealed record SigningOptions(string Endpoint, Guid KeyId, string TrustedKeyring);

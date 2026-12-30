@@ -16,8 +16,6 @@ Build signed, cumulative offline updates for AnduinOS. One `.atgz` file brings m
 
 Build, inspect, verify and publish signed cumulative offline-update bundles for AnduinOS. The tool produces archives; installation belongs to the separate desktop updater.
 
-The tool builds, verifies, previews and publishes updates. It does not install them; the desktop updater is a separate project.
-
 ## Installation
 
 Install the CLI with the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0):

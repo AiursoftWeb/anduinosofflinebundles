@@ -42,7 +42,7 @@ Repeat detection compares package targets as well as the OS version. A newer sec
 
 Current planning supports one installed architecture (`amd64` or `arm64`, plus `all`) within one release line and suite. Foreign-architecture packages and unfinished dpkg transactions are rejected. The current integration sample is amd64; arm64 needs independent validation. APT pinning, local preferences, maintainer-script behavior, reboot and interruption recovery require installer-stage validation. This planner deliberately does not import arbitrary host APT configuration.
 
-The space figure is **unpacked staging space**, not total installation or snapshot space. Snapshot capability is unknown to the builder. It is not a requirement for applying an update in the future installer.
+The space figure is **unpacked staging space**, not total installation or snapshot space. Snapshot capability is unknown to the builder. It is not a requirement for applying an update in the offline updater.
 
 The builder has no account, licence or payment checks. Access to officially distributed bundles is a separate delivery policy.
 
@@ -57,7 +57,7 @@ dotnet build -c Release -p:GeneratePackageOnBuild=false
 dotnet test --no-restore
 dotnet pack -c Release --no-build --output ./dist/packages
 dotnet tool install Aiursoft.AnduinOS.OfflineBundles \
-  --tool-path ./dist/tools --add-source ./dist/packages --version 10.0.18
+  --tool-path ./dist/tools --add-source ./dist/packages --version 10.0.31
 ./dist/tools/anduinos-offline-bundles --help
 ```
 

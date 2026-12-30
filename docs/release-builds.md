@@ -15,11 +15,10 @@ Run after the complete source release has finished publishing and is available f
 
 ARM64 uses Ubuntu Ports, including its security pocket. The first separate
 published ARM64 image is 2.0.1; do not relabel an AMD64 or newer installation
-as an ARM64 2.0.0 baseline. Stonking profiles are prepared for the official 2.1
-release: they must not be enabled until the official repositories and genuine
-first-release inputs exist and installation/reboot qualification passes.
-A profile's presence is not a release-readiness claim. Never substitute a
-private development repository in a public production job.
+as an ARM64 2.0.0 baseline. Enable each profile only with genuine release inputs
+and after installation/reboot qualification passes for that suite and
+architecture. Never substitute a private development repository in a public
+production job.
 
 Use one automation job per qualified group. Each group independently retains
 three batches, giving twelve visible archives when all four groups are enabled.

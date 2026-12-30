@@ -1,6 +1,6 @@
 # Automated R2 publication
 
-`automate` runs the existing cumulative builder on a schedule and publishes directly to R2. It opens no HTTP port and does not call AnduinOS Home. The website can be developed and deployed independently, consuming the R2 catalog later.
+`automate` runs the existing cumulative builder on a schedule and publishes directly to R2. It opens no HTTP port and does not call AnduinOS Home; the website consumes the R2 catalog independently.
 
 ## Configure a worker
 
@@ -76,7 +76,7 @@ offline/{suite}/{release_line}/{architecture}/{batch_id}/{sha256}.atgz
 
 New uploads set an attachment filename such as `AnduinOS-2.0.5-resolute-amd64-20261114T174315Z.atgz`. The UTC build timestamp distinguishes security updates for the same OS version. Browsers save this readable name while the immutable URL, signed archive and SHA256 remain unchanged. Previously uploaded objects retain their existing download headers until explicitly updated.
 
-Website readers should sort each group by numeric target version, then creation time descending. Display the summary as text. Never expose the R2 credential. A later website can issue download links using its own read-only access; there is no publisher-to-website registration step. Keep catalog caches and issued download link lifetimes below the 24-hour deletion grace.
+Website readers should sort each group by numeric target version, then creation time descending. Display the summary as text. Never expose the R2 credential. Website consumers issue download links using their own read-only access; there is no publisher-to-website registration step. Keep catalog caches and issued download link lifetimes below the 24-hour deletion grace.
 
 ## Failure and retention behavior
 
@@ -96,4 +96,4 @@ This automation verifies signatures, package hashes, local dependency closure an
 
 ## Existing command compatibility
 
-The older `publish` command still performs its original Home API registration for callers that explicitly use it. New automation uses only R2; it does not need the unmerged website implementation or its database. Do not mix legacy publication and catalog-based discovery and assume they share a listing.
+The older `publish` command still performs its original Home API registration for callers that explicitly use it. New automation uses only R2; it does not depend on the website's legacy push-registration API or database. Do not mix legacy publication and catalog-based discovery and assume they share a listing.

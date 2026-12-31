@@ -474,7 +474,7 @@ public class BundleWorkflowTests
         Assert.AreEqual(BundleBuilder.DefaultOpenSourceNotice, verified.Manifest.OpenSourceNotice);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-2/blob/master/OSS.md", verified.Manifest.OpenSourceNotice!, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages", verified.Manifest.OpenSourceNotice!, StringComparison.Ordinal);
-        Assert.Contains("leadership@aiursoft.com", verified.Manifest.OpenSourceNotice!, StringComparison.Ordinal);
+        Assert.Contains("legal@aiursoft.com", verified.Manifest.OpenSourceNotice!, StringComparison.Ordinal);
         var releaseText = await File.ReadAllTextAsync(Path.Combine(extracted, "repository/Release"));
         var inReleaseText = await File.ReadAllTextAsync(Path.Combine(extracted, "repository/InRelease"));
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-2/blob/master/OSS.md", releaseText, StringComparison.Ordinal);

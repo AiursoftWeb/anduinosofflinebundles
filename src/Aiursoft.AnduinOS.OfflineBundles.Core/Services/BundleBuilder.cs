@@ -12,7 +12,7 @@ public sealed class BundleBuilder(IBundleSigner signer, Action<string>? progress
         "This offline update bundle contains free and open-source software packages governed by their respective licenses (including GPL and LGPL). " +
         "Corresponding source code and license notices for the exact package versions listed in this manifest and repository/Packages are available at " +
         "https://github.com/AiursoftWeb/AnduinOS-2/blob/master/OSS.md, https://github.com/AiursoftWeb/AnduinOS-Packages, and Ubuntu Launchpad source archives, " +
-        "or upon written request to leadership@aiursoft.com for at least three years from distribution.";
+        "or upon written request to legal@aiursoft.com for at least three years from distribution.";
 
     public async Task<BuildResult> BuildAsync(BuildProfile profile, string outputDirectory, SigningOptions signing,
         CancellationToken token = default)
